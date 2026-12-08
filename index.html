@@ -50,7 +50,7 @@
             position: relative;
         }
 
-        /* --- TIÊU ĐỀ --- */
+        /* --- TIÊU ĐỀ (DESKTOP) --- */
         header {
             position: absolute;
             top: 20px;
@@ -224,36 +224,45 @@
         /* --- GIAO DIỆN ĐIỆN THOẠI (MOBILE) --- */
         /* ========================================================= */
         @media (max-width: 900px) {
-            /* SỬ DỤNG FLEXBOX CHO TOÀN BỘ BODY ĐỂ CĂN GIỮA MỌI THỨ */
             body { 
                 display: flex;
                 flex-direction: column;
-                align-items: center; /* Căn giữa theo chiều ngang */
+                align-items: center; 
                 height: auto; 
                 overflow-y: auto; 
                 overflow-x: hidden; 
                 
-                /* ÁP DỤNG ẢNH NỀN BẢNG GHIM */
-                background-color: #d2b48c; /* Màu dự phòng */
+                /* NỀN BẢNG GHIM */
+                background-color: #d2b48c; 
                 background-image: url('background.png'); 
                 background-size: cover;
                 background-position: center;
-                background-attachment: fixed; /* Giữ nền đứng yên khi cuộn */
+                background-attachment: fixed; 
             }
 
-            /* HEADER ĐÃ ĐƯỢC CĂN GIỮA HOÀN HẢO */
+            /* CĂN GIỮA HEADER TUYỆT ĐỐI */
             header { 
                 position: relative; 
                 top: auto; 
                 left: auto; 
-                transform: rotate(-1deg); /* Chỉ giữ hiệu ứng xoay nhẹ */
-                margin: 30px 0 40px 0; /* Căn khoảng cách trên dưới */
-                width: max-content; /* Ôm sát nội dung chữ */
+                transform: rotate(-1deg); 
+                margin: 30px auto 40px auto; /* Căn giữa tự động */
+                width: 90%; /* Chiếm 90% màn hình */
+                max-width: 350px; /* Không quá bè ngang */
+                display: flex;
+                justify-content: center;
                 z-index: 100;
+                padding: 12px 10px;
             }
             
+            /* Băng dính trên mobile nhỏ lại cho vừa */
+            header::before { left: -10px; width: 40px; height: 20px;}
+            header::after { right: -10px; width: 40px; height: 20px;}
+
             header h1 { 
-                font-size: 2.8rem; 
+                /* Tự động thu nhỏ chữ để không bị tràn */
+                font-size: clamp(1.8rem, 8vw, 2.5rem); 
+                white-space: nowrap; 
             }
 
             /* KHUNG CHỨA ẢNH */
@@ -269,15 +278,15 @@
                 padding: 0 0 80px 0;
             }
 
-            /* Thẻ ảnh Polaroid */
+            /* Thẻ ảnh Polaroid TO HƠN */
             .polaroid-card { 
                 position: relative; 
-                width: 90vw; 
-                max-width: 380px;
+                width: 94vw; /* Rộng gần hết màn hình */
+                max-width: none; /* Bỏ giới hạn để ảnh to tối đa */
                 height: auto;
-                margin-top: -40px; /* Chồng lên nhau */
+                margin-top: -15px; /* Chỉ xếp chồng nhẹ lên nhau */
                 transform: rotate(0deg); 
-                padding: 15px 15px 70px 15px; 
+                padding: 12px 12px 70px 12px; 
                 box-shadow: 0 15px 30px rgba(0,0,0,0.6); 
                 transition: transform 0.3s ease, filter 0.5s ease;
                 border-radius: 2px;
@@ -289,13 +298,15 @@
             }
             
             /* Xoay nhẹ */
-            .polaroid-card:nth-child(odd) { transform: rotate(-2deg); }
-            .polaroid-card:nth-child(even) { transform: rotate(2deg); }
-            .polaroid-card:nth-child(3n) { transform: rotate(1deg); }
+            .polaroid-card:nth-child(odd) { transform: rotate(-1deg); }
+            .polaroid-card:nth-child(even) { transform: rotate(1deg); }
+            .polaroid-card:nth-child(3n) { transform: rotate(0deg); }
 
+            /* Ảnh bên trong TO HƠN (chiếm 55% chiều cao màn hình) */
             .polaroid-card img { 
                 width: 100%;
-                height: 380px; 
+                height: 55vh; 
+                min-height: 350px; /* Đảm bảo ảnh không bị bè ngang quá trên máy nhỏ */
                 object-fit: cover;
                 filter: grayscale(100%) contrast(1.1); 
                 border-radius: 1px;
@@ -334,7 +345,6 @@
 <body>
 
     <header>
-        <!-- Đã gắn ID để nhận sự kiện click -->
         <h1 id="header-contact-btn">Hanoi in Your Polaroid</h1>
     </header>
 
@@ -454,7 +464,8 @@
                 const cardCenter = rect.top + (rect.height / 2);
                 const distanceToCenter = Math.abs(viewportCenter - cardCenter);
 
-                if (distanceToCenter < 200) {
+                // Ảnh nào nằm gần giữa màn hình (cách tâm 250px) sẽ hiện màu
+                if (distanceToCenter < 250) {
                     card.classList.add('in-focus');
                 } else {
                     card.classList.remove('in-focus');
