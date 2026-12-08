@@ -5,18 +5,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Hanoi in Your Polaroid</title>
     
+    <!-- Google Fonts: Caveat + Montserrat -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
     
     <style>
+        /* ===================================================== */
+        /* ============ 1. FONT TỰ CHỈNH (LOVE / HOLIDAY) ======= */
+        /* ===================================================== */
         @font-face {
             font-family: 'Love';
             src: url('Love.ttf') format('truetype'); 
             font-weight: normal;
             font-style: normal;
         }
-
         @font-face {
             font-family: 'Holiday';
             src: url('Holiday.ttf') format('truetype'); 
@@ -24,19 +27,29 @@
             font-style: normal;
         }
 
+        /* ===================================================== */
+        /* ============ 2. BIẾN MÀU DÙNG CHUNG ================== */
+        /* Sửa ở đây nếu muốn đổi tone màu toàn trang ========== */
+        /* ===================================================== */
         :root {
-            --bg-board: #2a2a2a; 
-            --polaroid-paper: #fdfaf1; 
-            --text-main: #2c2c2c;
-            --accent: #d94a38;
+            --bg-board: #2a2a2a;        /* Nền bảng ghim (desktop) */
+            --polaroid-paper: #fdfaf1;  /* Màu giấy polaroid */
+            --text-main: #2c2c2c;       /* Màu chữ chính */
+            --accent: #d94a38;          /* Màu nhấn (hover, nút) */
         }
 
+        /* ===================================================== */
+        /* ============ 3. RESET CƠ BẢN ======================== */
+        /* ===================================================== */
         * {
-            box-sizing: border-box;
+            box-sizing: border-box;  /* padding/border không làm rộng thêm */
             margin: 0;
             padding: 0;
         }
 
+        /* ===================================================== */
+        /* ============ 4. BODY (DESKTOP) ====================== */
+        /* ===================================================== */
         body {
             background-color: var(--bg-board);
             background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100' height='100' filter='url(%23noise)' opacity='0.08'/%3E%3C/svg%3E");
@@ -44,10 +57,13 @@
             color: var(--text-main);
             width: 100vw;
             height: 100vh;
-            overflow: hidden; 
+            overflow: hidden;          /* Desktop không cuộn */
             position: relative;
         }
 
+        /* ===================================================== */
+        /* ============ 5. HEADER (DESKTOP) ==================== */
+        /* ===================================================== */
         header {
             position: absolute;
             top: 20px;
@@ -58,6 +74,7 @@
             padding: 15px 40px;
             box-shadow: 0 10px 20px rgba(0,0,0,0.3);
         }
+        /* Băng dính 2 bên header */
         header::before, header::after {
             content: '';
             position: absolute;
@@ -70,7 +87,7 @@
             z-index: -1;
         }
         header::before { left: -20px; transform: translateY(-50%) rotate(-10deg); }
-        header::after { right: -20px; transform: translateY(-50%) rotate(10deg); }
+        header::after  { right: -20px; transform: translateY(-50%) rotate(10deg); }
 
         header h1 {
             font-family: 'Love', 'Caveat', cursive; 
@@ -82,11 +99,11 @@
             cursor: pointer;
             transition: color 0.3s ease;
         }
+        header h1:hover, header h1:active { color: var(--accent); }
 
-        header h1:hover, header h1:active {
-            color: var(--accent);
-        }
-
+        /* ===================================================== */
+        /* ============ 6. KHUNG CHỨA ẢNH (DESKTOP) ============ */
+        /* ===================================================== */
         .board-container {
             position: absolute;
             top: -5vh;
@@ -95,17 +112,19 @@
             height: 110vh;
         }
 
+        /* ===================================================== */
+        /* ============ 7. THẺ POLAROID (DESKTOP) ============== */
+        /* ===================================================== */
         .polaroid-card {
             position: absolute;
             background: var(--polaroid-paper);
-            padding: 15px 15px 60px 15px; 
+            padding: 15px 15px 60px 15px;  /* viền trắng + chừa chỗ caption */
             box-shadow: 2px 5px 15px rgba(0,0,0,0.4);
             cursor: pointer;
-            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease, z-index 0s;
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease;
             border-radius: 2px;
             overflow: hidden;
         }
-
         .polaroid-card img {
             width: 100%;
             height: 100%;
@@ -115,16 +134,12 @@
             filter: grayscale(100%) contrast(1.1);
             transition: filter 0.4s ease; 
         }
-
         .polaroid-card:hover {
             transform: scale(1.05) rotate(0deg) !important; 
             box-shadow: 5px 15px 30px rgba(0,0,0,0.6);
             z-index: 50 !important;
         }
-        
-        .polaroid-card:hover img {
-            filter: grayscale(0%) contrast(1); 
-        }
+        .polaroid-card:hover img { filter: grayscale(0%) contrast(1); }
 
         .polaroid-caption {
             position: absolute;
@@ -138,6 +153,7 @@
             color: #111; 
         }
 
+        /* Vị trí ngẫu nhiên trên bảng desktop */
         .card-1 { width: 38%; height: 55%; top: 5%; left: 2%; transform: rotate(-4deg); z-index: 1; }
         .card-2 { width: 35%; height: 50%; top: 2%; left: 35%; transform: rotate(3deg); z-index: 2; }
         .card-3 { width: 40%; height: 58%; top: 6%; right: 2%; transform: rotate(-2deg); z-index: 3; }
@@ -145,37 +161,45 @@
         .card-5 { width: 40%; height: 56%; bottom: -2%; left: 33%; transform: rotate(-3deg); z-index: 5; }
         .card-6 { width: 37%; height: 53%; bottom: 4%; right: 6%; transform: rotate(5deg); z-index: 6; }
 
+        /* ===================================================== */
+        /* ============ 8. MODAL CHI TIẾT ====================== */
+        /* ===================================================== */
         .modal-overlay {
             position: fixed;
-            inset: 0;
+            inset: 0;                  /* Phủ kín màn hình chuẩn (thay 100vw/100vh) */
             background: rgba(0, 0, 0, 0.85);
             backdrop-filter: blur(5px);
-            display: flex; justify-content: center; align-items: center;
-            opacity: 0; pointer-events: none;
+            display: flex;
+            justify-content: center;   /* căn giữa ngang */
+            align-items: center;       /* căn giữa dọc */
+            opacity: 0;
+            pointer-events: none;
             transition: opacity 0.3s ease;
             z-index: 1000; 
             padding: 20px;
             overflow-x: hidden;
         }
-
         .modal-overlay.active { opacity: 1; pointer-events: auto; }
 
         .modal-card {
             background: var(--polaroid-paper);
-            width: 100%; max-width: 600px; 
-            border-radius: 5px; padding: 30px;
+            width: 100%;
+            max-width: 600px; 
+            border-radius: 5px;
+            padding: 30px;
             box-shadow: 0 20px 50px rgba(0,0,0,0.5);
             transform: scale(0.9) translateY(20px);
             transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            display: flex; flex-direction: column;
+            display: flex;
+            flex-direction: column;
             position: relative; 
             max-height: 90vh;
             overflow-y: auto;
-            overscroll-behavior: contain;
+            overscroll-behavior: contain;  /* chặn scroll lan ra ngoài */
         }
-
         .modal-overlay.active .modal-card { transform: scale(1) translateY(0); }
 
+        /* Nút X đóng modal */
         .close-btn {
             position: absolute; top: 10px; right: 10px;
             width: 44px; height: 44px;
@@ -190,153 +214,204 @@
         .modal-card img {
             width: 100%; max-height: 350px; object-fit: cover;
             margin-bottom: 20px; border-radius: 4px; border: 1px solid #ddd;
-            filter: grayscale(0%); 
         }
-
         .modal-card h2 {
             font-family: 'Holiday', cursive; font-size: 2.5rem;
             color: #111; margin-bottom: 15px; border-bottom: 2px dashed #ccc; padding-bottom: 10px;
         }
-
         .modal-card p {
             font-size: 1.1rem; line-height: 1.6; margin-bottom: 15px; color: #444;
         }
         
+        /* Khối liên hệ trong modal */
         .contact-info {
             background: #fff; padding: 20px; border-radius: 8px;
             margin-top: 15px; border-left: 5px solid var(--accent); 
             box-shadow: inset 0 0 10px rgba(0,0,0,0.05);
         }
-
         .contact-info a {
-            display: inline-block; margin-top: 10px; background: var(--accent); color: white; text-decoration: none;
-            padding: 10px 20px; border-radius: 30px; font-weight: 600; transition: background 0.3s;
+            display: inline-block; margin-top: 10px; background: var(--accent); color: white;
+            text-decoration: none; padding: 10px 20px; border-radius: 30px;
+            font-weight: 600; transition: background 0.3s;
         }
         .contact-info a:hover { background: #b53d2e; }
 
+        /* ========================================================= */
+        /* ============ 9. GIAO DIỆN ĐIỆN THOẠI (MOBILE) =========== */
+        /* Toàn bộ thay đổi cho mobile nằm trong @media này.        */
+        /* ========================================================= */
         @media (max-width: 900px) {
+
+            /* ---------------------------------------------------
+               9.1. BODY MOBILE
+               - Xếp dọc, cho phép cuộn
+               - Nền gỗ + ảnh background.png phủ toàn màn hình
+               --------------------------------------------------- */
             body { 
                 display: flex;
                 flex-direction: column;
-                align-items: center; 
-                height: auto; 
-                overflow-y: auto; 
-                overflow-x: hidden; 
+                align-items: center;          /* canh giữa mọi con theo chiều ngang */
+                height: auto;                 /* bỏ giới hạn 100vh để cuộn được */
                 width: 100%;
+                overflow-y: auto;
+                overflow-x: hidden; 
                 
-                background-color: #d2b48c; 
+                background-color: #d2b48c;    /* màu gỗ dự phòng */
                 background-image: url('background.png'); 
                 background-size: cover;
                 background-position: center;
-                background-attachment: fixed; 
+                background-attachment: fixed; /* nền đứng yên khi cuộn */
             }
 
+            /* ---------------------------------------------------
+               9.2. HEADER MOBILE  ⭐ ĐÃ SỬA CĂN GIỮA
+               - Bỏ xoay (transform: none) → không bị lệch tâm
+               - width + margin:auto → luôn nằm giữa
+               - flex + text-align center → nội dung trong cũng giữa
+               --------------------------------------------------- */
             header { 
                 position: relative; 
                 top: auto; 
                 left: auto; 
-                transform: rotate(-1deg); 
-                margin: 25px auto 35px auto;
-                width: 88%;
-                max-width: 340px;
+                transform: none;              /* ⭐ QUAN TRỌNG: bỏ xoay để căn giữa chuẩn */
+                margin: 30px auto 40px auto;  /* auto 2 bên = căn giữa */
+                width: 90%;                   /* rộng 90% màn hình */
+                max-width: 380px;             /* không bè quá trên máy lớn */
+                padding: 16px 18px;
                 display: flex;
-                justify-content: center;
-                z-index: 100;
-                padding: 14px 16px;
-            }
-            
-            header::before { left: -10px; width: 40px; height: 20px;}
-            header::after { right: -10px; width: 40px; height: 20px;}
-
-            header h1 { 
-                font-size: clamp(1.5rem, 6.5vw, 2.3rem); 
-                white-space: normal;
+                justify-content: center;      /* căn giữa h1 bên trong */
+                align-items: center;
                 text-align: center;
-                line-height: 1.15;
+                z-index: 100;
+            }
+            /* Băng dính 2 bên: đối xứng để không lệch tâm */
+            header::before { left: -12px;  width: 44px; height: 22px; }
+            header::after  { right: -12px; width: 44px; height: 22px; }
+
+            /* Chữ tiêu đề: TO GẤP ĐÔI, cho phép xuống 2–3 dòng
+               - clamp(min, 12vw, max):
+                 + 12vw = 12% chiều rộng màn hình
+                 + Muốn to/nhỏ hơn nữa → chỉnh số 12vw và max 4rem
+            */
+            header h1 { 
+                font-size: clamp(2.6rem, 12vw, 4rem); /* ⭐ ~gấp đôi bản cũ */
+                line-height: 1.1;
+                white-space: normal;       /* ⭐ cho phép xuống dòng */
                 word-break: break-word;
+                text-align: center;
+                width: 100%;
+                margin: 0;
             }
 
+            /* ---------------------------------------------------
+               9.3. KHUNG CHỨA ẢNH MOBILE
+               - Xếp các thẻ theo chiều dọc, canh giữa
+               --------------------------------------------------- */
             .board-container { 
                 position: relative; 
                 top: auto; 
                 left: auto; 
-                width: 100%; 
+                width: 100%;                  /* full chiều ngang */
                 height: auto;
                 display: flex; 
-                flex-direction: column; 
+                flex-direction: column;       /* xếp dọc */
                 align-items: center; 
                 padding: 0 0 80px 0;
             }
 
+            /* ---------------------------------------------------
+               9.4. THẺ POLAROID MOBILE
+               - Rộng 100% màn hình (tràn viền)
+               - Xếp chồng nhẹ -18px ở mép
+               --------------------------------------------------- */
             .polaroid-card { 
                 position: relative; 
-                width: 95%;
+                width: 100%;                  /* ⭐ chiếm trọn chiều ngang */
                 max-width: none;
                 height: auto;
-                margin-top: -15px;
+                margin-top: -18px;            /* ⭐ xếp chồng nhẹ ở mép */
                 transform: rotate(0deg); 
-                padding: 12px 12px 70px 12px; 
-                box-shadow: 0 15px 30px rgba(0,0,0,0.6); 
-                transition: transform 0.3s ease, filter 0.5s ease;
+                padding: 10px 10px 65px 10px; /* 10px viền trắng, 65px chừa caption */
+                box-shadow: 0 12px 28px rgba(0,0,0,0.55);
                 border-radius: 2px;
                 background: #fffdf8; 
+                transition: transform 0.3s ease, filter 0.5s ease;
             }
+            .polaroid-card:first-child { margin-top: 0; }
 
-            .polaroid-card:first-child {
-                margin-top: 0;
-            }
-            
-            .polaroid-card:nth-child(odd) { transform: rotate(-1deg); }
-            .polaroid-card:nth-child(even) { transform: rotate(1deg); }
-            .polaroid-card:nth-child(3n) { transform: rotate(0deg); }
+            /* Xoay nhẹ xen kẽ cho tự nhiên */
+            .polaroid-card:nth-child(odd)  { transform: rotate(-0.8deg); }
+            .polaroid-card:nth-child(even) { transform: rotate(0.8deg); }
+            .polaroid-card:nth-child(3n)   { transform: rotate(0deg); }
 
+            /* ---------------------------------------------------
+               9.5. ẢNH MOBILE  ⭐ VUÔNG, RỘNG FULL MÀN HÌNH
+               - width: 100% → tràn chiều ngang
+               - aspect-ratio: 1/1 → chiều cao = chiều rộng (ảnh vuông)
+               - Đổi 1/1 thành 4/5 hoặc 3/4 nếu muốn ảnh cao hơn
+               --------------------------------------------------- */
             .polaroid-card img { 
-                width: 100%;
-                height: 85vh; 
-                min-height: 400px;
-                object-fit: cover;
-                filter: grayscale(100%) contrast(1.1); 
+                width: 100%;                  
+                aspect-ratio: 1 / 1;          /* ⭐ ảnh vuông */
+                height: auto;
+                object-fit: cover;            /* cắt ảnh cho vừa khung */
+                display: block;
                 border-radius: 1px;
+                filter: grayscale(100%) contrast(1.1); 
                 transition: filter 0.5s ease;
             }
-
+            /* Ảnh gần giữa màn hình → tự hiện màu */
             .polaroid-card.in-focus img {
                 filter: grayscale(0%) contrast(1);
             }
 
+            /* Nhấn vào thẻ → thu nhỏ nhẹ tạo phản hồi */
             .polaroid-card:active {
-                transform: scale(0.96) rotate(0deg) !important;
+                transform: scale(0.97) rotate(0deg) !important;
                 z-index: 10;
             }
 
+            /* ---------------------------------------------------
+               9.6. CAPTION DƯỚI ẢNH
+               --------------------------------------------------- */
             .polaroid-caption {
                 bottom: 18px;
                 font-size: 2.2rem;
             }
 
-            .modal-overlay { 
-                padding: 15px;
-            }
+            /* ---------------------------------------------------
+               9.7. MODAL MOBILE  ⭐ LUÔN CĂN GIỮA
+               - Overlay dùng inset:0 + flex center
+               - Card width 100% (trừ padding overlay) + margin auto
+               --------------------------------------------------- */
+            .modal-overlay { padding: 15px; }
             .modal-card { 
-                padding: 20px; 
-                max-height: 85vh; 
                 width: 100%;
                 max-width: 100%;
-                margin: 0 auto;
+                margin: 0 auto;              /* ⭐ căn giữa ngang */
+                padding: 20px; 
+                max-height: 85vh; 
+                overflow-y: auto;
+                overscroll-behavior: contain;
             }
-            .modal-card img {
-                max-height: 35vh; 
-            }
-            .modal-card h2 { font-size: 2rem; }
+            .modal-card img { max-height: 35vh; }
+            .modal-card h2  { font-size: 2rem; }
         }
     </style>
 </head>
 <body>
 
+    <!-- ===================================================== -->
+    <!-- HEADER: bấm vào để mở modal liên hệ ================= -->
+    <!-- ===================================================== -->
     <header>
         <h1 id="header-contact-btn">Hanoi in Your Polaroid</h1>
     </header>
 
+    <!-- ===================================================== -->
+    <!-- KHUNG CHỨA CÁC THẺ ẢNH ============================== -->
+    <!-- Mỗi thẻ có data-title / data-desc cho modal ========= -->
+    <!-- ===================================================== -->
     <div class="board-container">
         
         <div class="polaroid-card card-1" data-title="Welcome to the Tour!" data-desc="Hello! This is a unique walking experience along Hanoi's famous Ceramic Road. We will admire the vibrant mosaic artworks and I will help you capture this wonderful moment with the most authentic Polaroid photos.">
@@ -369,12 +444,16 @@
             <div class="polaroid-caption">Connect with me!</div>
         </div>
 
+        <!-- Thẻ ẩn: dùng cho nút header, không hiển thị ra màn hình -->
         <div class="polaroid-card" id="hidden-contact-card" data-title="Get in Touch!" data-desc="Thank you for your interest in Hanoi in Your Polaroid. Please contact me directly to book your tour or ask any questions." data-contact="true" style="display: none;">
             <img src="6.jpg" alt="Contact Background">
         </div>
 
     </div>
 
+    <!-- ===================================================== -->
+    <!-- MODAL CHI TIẾT ====================================== -->
+    <!-- ===================================================== -->
     <div class="modal-overlay" id="modal">
         <div class="modal-card">
             <button class="close-btn" id="closeModal">&times;</button>
@@ -382,6 +461,7 @@
             <h2 id="modalTitle"></h2>
             <p id="modalDesc"></p>
             
+            <!-- Khối liên hệ: chỉ hiện khi thẻ có data-contact="true" -->
             <div class="contact-info" id="contactBlock" style="display: none;">
                 <p><strong>Hotline / Zalo:</strong> 0123 456 789 (Tên em gái bạn)</p>
                 <p><strong>Instagram:</strong> @hanoi.in.polaroid</p>
@@ -391,24 +471,33 @@
     </div>
 
     <script>
-        const cards = document.querySelectorAll('.polaroid-card');
-        const modal = document.getElementById('modal');
-        const modalImg = document.getElementById('modalImg');
-        const modalTitle = document.getElementById('modalTitle');
-        const modalDesc = document.getElementById('modalDesc');
-        const contactBlock = document.getElementById('contactBlock');
-        const closeBtn = document.getElementById('closeModal');
-        const hiddenCard = document.getElementById('hidden-contact-card');
+        /* ================================================= */
+        /* LẤY CÁC PHẦN TỬ DOM CẦN DÙNG ==================== */
+        /* ================================================= */
+        const cards         = document.querySelectorAll('.polaroid-card');
+        const modal         = document.getElementById('modal');
+        const modalImg      = document.getElementById('modalImg');
+        const modalTitle    = document.getElementById('modalTitle');
+        const modalDesc     = document.getElementById('modalDesc');
+        const contactBlock  = document.getElementById('contactBlock');
+        const closeBtn      = document.getElementById('closeModal');
+        const hiddenCard    = document.getElementById('hidden-contact-card');
 
+        /* ================================================= */
+        /* HÀM MỞ MODAL ==================================== */
+        /* - Điền ảnh, tiêu đề, mô tả từ data-* của thẻ     */
+        /* - Nếu có data-contact="true" → hiện khối liên hệ */
+        /* - Khoá scroll body để modal không bị lệch        */
+        /* ================================================= */
         function openModal(card) {
-            const imgSrc = card.querySelector('img').src;
-            const title = card.getAttribute('data-title');
-            const desc = card.getAttribute('data-desc');
+            const imgSrc    = card.querySelector('img').src;
+            const title     = card.getAttribute('data-title');
+            const desc      = card.getAttribute('data-desc');
             const isContact = card.getAttribute('data-contact');
 
-            modalImg.src = imgSrc;
+            modalImg.src      = imgSrc;
             modalTitle.textContent = title;
-            modalDesc.textContent = desc;
+            modalDesc.textContent  = desc;
 
             if (isContact === "true") {
                 contactBlock.style.display = "block";
@@ -417,45 +506,57 @@
             }
 
             modal.classList.add('active');
-            document.body.style.overflow = 'hidden';
+            document.body.style.overflow = 'hidden';  // khoá cuộn nền
         }
 
+        /* ================================================= */
+        /* HÀM ĐÓNG MODAL ================================== */
+        /* ================================================= */
         function closeModal() {
             modal.classList.remove('active');
-            document.body.style.overflow = '';
+            document.body.style.overflow = '';        // mở khoá cuộn nền
         }
 
+        /* ================================================= */
+        /* GẮN SỰ KIỆN CLICK CHO TỪNG THẺ ================== */
+        /* Bỏ qua thẻ ẩn (dùng cho header)                  */
+        /* ================================================= */
         cards.forEach(card => {
-            if(card.id !== 'hidden-contact-card') {
+            if (card.id !== 'hidden-contact-card') {
                 card.addEventListener('click', () => openModal(card));
             }
         });
 
-        document.getElementById('header-contact-btn').addEventListener('click', () => {
-            openModal(hiddenCard);
-        });
+        /* Bấm tiêu đề header → mở modal liên hệ */
+        document.getElementById('header-contact-btn')
+            .addEventListener('click', () => openModal(hiddenCard));
 
+        /* Nút X → đóng modal */
         closeBtn.addEventListener('click', closeModal);
 
+        /* Bấm ra ngoài card (vào overlay) → đóng modal */
         modal.addEventListener('click', (e) => {
-            if (e.target === modal) {
-                closeModal();
-            }
+            if (e.target === modal) closeModal();
         });
 
+        /* ================================================= */
+        /* HIỆU ỨNG: ẢNH GẦN TÂM MÀN HÌNH THÌ HIỆN MÀU ===== */
+        /* Chỉ chạy trên mobile (<=900px)                   */
+        /* ================================================= */
         function revealOnScroll() {
             if (window.innerWidth > 900) return;
 
             const viewportCenter = window.innerHeight / 2;
 
             cards.forEach(card => {
-                if(card.id === 'hidden-contact-card') return;
+                if (card.id === 'hidden-contact-card') return;
                 
-                const rect = card.getBoundingClientRect();
-                const cardCenter = rect.top + (rect.height / 2);
-                const distanceToCenter = Math.abs(viewportCenter - cardCenter);
+                const rect        = card.getBoundingClientRect();
+                const cardCenter  = rect.top + (rect.height / 2);
+                const distance    = Math.abs(viewportCenter - cardCenter);
 
-                if (distanceToCenter < 250) {
+                // Ảnh nằm trong bán kính 250px quanh tâm → hiện màu
+                if (distance < 250) {
                     card.classList.add('in-focus');
                 } else {
                     card.classList.remove('in-focus');
