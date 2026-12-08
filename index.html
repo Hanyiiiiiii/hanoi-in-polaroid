@@ -218,7 +218,7 @@
         .contact-info a:hover { background: #b53d2e; }
 
         /* ========================================================= */
-        /* 8. GIAO DIỆN ĐIỆN THOẠI — CĂN GIỮA TUYỆT ĐỐI              */
+        /* 8. GIAO DIỆN ĐIỆN THOẠI — CĂN GIỮA + NGHIÊNG XEN KẼ       */
         /* ========================================================= */
         @media (max-width: 900px) {
 
@@ -226,28 +226,24 @@
             body {
                 display: flex;
                 flex-direction: column;
-                align-items: center; /* Căn giữa mọi thứ theo chiều ngang */
+                align-items: center;
                 width: 100%;
                 height: auto;
                 min-height: 100vh;
                 overflow-y: auto;
-                overflow-x: hidden;
+                overflow-x: hidden; /* Cắt phần thừa khi thẻ bị xoay */
                 background-color: #d2b48c;
                 background-image: url('background.png');
                 background-size: cover;
                 background-position: center;
                 background-attachment: fixed;
-                /* Xóa khoảng trắng thừa 2 bên */
-                margin: 0;
-                padding: 0;
             }
 
-            /* 8.2. HEADER MOBILE */
+            /* 8.2. HEADER MOBILE (Giảm 30% kích thước) */
             header {
                 position: relative;
-                top: auto;
-                left: auto;
-                transform: none; /* Bỏ xoay */
+                top: auto; left: auto;
+                transform: none;
                 margin: 30px auto 40px auto;
                 width: 90%;
                 max-width: 380px;
@@ -262,9 +258,10 @@
             header::after  { right: -10px; width: 40px; height: 20px; }
 
             header h1 {
-                font-size: clamp(2.5rem, 11vw, 3.8rem); /* Chữ to gấp đôi */
+                /* ⭐ Đã giảm 30% so với (2.5rem, 11vw, 3.8rem) */
+                font-size: clamp(1.75rem, 7.7vw, 2.66rem); 
                 line-height: 1.15;
-                white-space: normal; /* Cho phép xuống dòng */
+                white-space: normal;
                 text-align: center;
                 width: 100%;
                 margin: 0;
@@ -273,37 +270,48 @@
             /* 8.3. KHUNG CHỨA ẢNH */
             .board-container {
                 position: relative;
-                top: auto;
-                left: auto;
+                top: auto; left: auto;
                 width: 100%;
                 height: auto;
                 display: flex;
                 flex-direction: column;
-                align-items: center; /* Căn giữa thẻ */
-                padding: 0 0 80px 0; /* Bỏ padding 2 bên để ảnh sát mép */
+                align-items: center;
+                padding: 0 0 80px 0;
             }
 
             /* 8.4. THẺ POLAROID MOBILE */
             .polaroid-card,
             .card-1, .card-2, .card-3, .card-4, .card-5, .card-6 {
                 position: relative;
-                top: auto;
-                left: auto;
-                right: auto;
-                bottom: auto;
-                width: 95vw; /* Chiếm 95% chiều ngang màn hình */
+                top: auto; left: auto; right: auto; bottom: auto;
+                width: 92vw; /* Hơi thu nhỏ 1 chút để khi xoay không bị cắt góc quá nhiều */
                 max-width: 500px;
                 height: auto;
-                margin-top: -25px; /* Xếp chồng lên nhau một chút */
-                transform: none !important; /* XÓA BỎ MỌI HIỆU ỨNG XOAY GÂY LỆCH */
-                padding: 10px 10px 60px 10px; /* Viền trắng của polaroid */
+                margin-top: -15px; /* Xếp chồng lên nhau một chút */
+                /* ⭐ Tăng padding-bottom lên 90px để chữ không đè ảnh */
+                padding: 15px 15px 90px 15px; 
                 box-shadow: 0 10px 25px rgba(0,0,0,0.6);
                 border-radius: 2px;
                 background: #fffdf8;
+                transition: transform 0.3s ease;
+                transform-origin: center center;
             }
+            
             /* Đảm bảo thẻ đầu tiên không bị đẩy lên */
-            .polaroid-card:first-child {
-                margin-top: 0;
+            .polaroid-card:first-child { margin-top: 0; }
+
+            /* ⭐ HIỆU ỨNG NGHIÊNG XEN KẼ (Trái - Phải - Trái - Phải) */
+            .polaroid-card:nth-child(odd) {
+                transform: rotate(-7deg) !important; 
+            }
+            .polaroid-card:nth-child(even) {
+                transform: rotate(7deg) !important;
+            }
+            
+            /* Khi chạm vào thì thẳng lại và thu nhỏ nhẹ */
+            .polaroid-card:active {
+                transform: scale(0.95) rotate(0deg) !important;
+                z-index: 10;
             }
 
             /* 8.5. ẢNH MOBILE - TỈ LỆ NGANG 1.2:1 */
@@ -317,19 +325,14 @@
                 filter: grayscale(100%) contrast(1.1);
                 transition: filter 0.5s ease;
             }
+            
             .polaroid-card.in-focus img {
                 filter: grayscale(0%) contrast(1);
             }
 
-            /* Hiệu ứng chạm */
-            .polaroid-card:active {
-                transform: scale(0.97) !important;
-                z-index: 10;
-            }
-
-            /* 8.6. CAPTION */
+            /* 8.6. CAPTION (Chữ viết dưới ảnh) */
             .polaroid-caption {
-                bottom: 15px;
+                bottom: 25px; /* Nằm gọn trong khoảng padding 90px */
                 font-size: 2.2rem;
             }
 
