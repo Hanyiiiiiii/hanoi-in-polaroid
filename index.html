@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Hanoi in Your Polaroid - Contact</title>
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -29,7 +29,7 @@
             --bg-board: #2a2a2a; 
             --polaroid-paper: #fdfaf1; 
             --text-main: #2c2c2c;
-            --accent: #d94a38; /* Màu đỏ */
+            --accent: #d94a38;
         }
 
         * {
@@ -81,16 +81,15 @@
             margin: 0;
             line-height: 1;
             text-align: center;
-            cursor: pointer; /* Biến con trỏ thành bàn tay để biết có thể bấm */
-            transition: color 0.3s ease; /* Hiệu ứng chuyển màu mượt */
+            cursor: pointer;
+            transition: color 0.3s ease;
         }
 
-        /* Đổi màu đỏ khi di chuột vào */
         header h1:hover {
             color: var(--accent);
         }
 
-        /* --- BỐ CỤC ẢNH XÔ LỆCH --- */
+        /* --- BỐ CỤC ẢNH XÔ LỆCH (DESKTOP) --- */
         .board-container {
             position: absolute;
             top: -5vh;
@@ -116,7 +115,7 @@
             object-fit: cover;
             display: block;
             border: 1px solid #e0dcd3;
-            filter: grayscale(100%) contrast(1.1); /* Ảnh đen trắng */
+            filter: grayscale(100%) contrast(1.1);
             transition: filter 0.4s ease; 
         }
 
@@ -126,7 +125,6 @@
             z-index: 50 !important;
         }
         
-        /* Ảnh chuyển sang màu khi hover */
         .polaroid-card:hover img {
             filter: grayscale(0%) contrast(1); 
         }
@@ -143,7 +141,7 @@
             color: #111; 
         }
 
-        /* --- SẮP XẾP VỊ TRÍ 6 BỨC ẢNH --- */
+        /* SẮP XẾP VỊ TRÍ 6 BỨC ẢNH (DESKTOP) */
         .card-1 { width: 38%; height: 55%; top: 5%; left: 2%; transform: rotate(-4deg); z-index: 1; }
         .card-2 { width: 35%; height: 50%; top: 2%; left: 35%; transform: rotate(3deg); z-index: 2; }
         .card-3 { width: 40%; height: 58%; top: 6%; right: 2%; transform: rotate(-2deg); z-index: 3; }
@@ -160,7 +158,8 @@
             display: flex; justify-content: center; align-items: center;
             opacity: 0; pointer-events: none;
             transition: opacity 0.3s ease;
-            z-index: 1000; padding: 20px;
+            z-index: 1000; 
+            padding: 20px;
         }
 
         .modal-overlay.active { opacity: 1; pointer-events: auto; }
@@ -174,22 +173,44 @@
             transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
             display: flex; flex-direction: column;
             position: relative; 
+            max-height: 90vh;
+            overflow-y: auto;
         }
 
         .modal-overlay.active .modal-card { transform: scale(1) translateY(0); }
 
+        /* Nút Đóng (X) to và dễ bấm hơn */
         .close-btn {
-            position: absolute; top: 15px; right: 20px;
-            font-size: 2rem; background: none; border: none;
-            cursor: pointer; color: #666; transition: color 0.2s;
+            position: absolute; 
+            top: 10px; 
+            right: 10px;
+            width: 44px;
+            height: 44px;
+            background: #f0f0f0; 
+            border: none;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem; 
+            cursor: pointer; 
+            color: #333; 
+            transition: all 0.2s;
+            z-index: 10;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
         }
-        .close-btn:hover { color: var(--accent); }
+        .close-btn:hover { 
+            background: var(--accent);
+            color: white;
+        }
 
         .modal-card img {
-            width: 100%; max-height: 300px; object-fit: cover;
-            margin-bottom: 20px; border-radius: 4px;
+            width: 100%; 
+            max-height: 350px; 
+            object-fit: cover;
+            margin-bottom: 20px; 
+            border-radius: 4px;
             border: 1px solid #ddd;
-            filter: grayscale(0%); /* Modal luôn full màu */
         }
 
         .modal-card h2 {
@@ -218,87 +239,132 @@
         }
         .contact-info a:hover { background: #b53d2e; }
 
+        /* ========================================================= */
+        /* --- GIAO DIỆN ĐIỆN THOẠI (MOBILE & TABLET) --- */
+        /* ========================================================= */
         @media (max-width: 900px) {
-            body { height: auto; overflow-y: auto; overflow-x: hidden; }
-            header { position: relative; top: 0; left: 0; transform: none; margin: 20px auto; width: 90%; }
-            .board-container { position: relative; top: 0; left: 0; width: 100vw; height: auto; display: flex; flex-direction: column; align-items: center; gap: 30px; padding: 20px 0 50px 0; }
-            .polaroid-card { position: relative; width: 90%; height: auto; top: auto !important; left: auto !important; right: auto !important; bottom: auto !important; margin: 0 auto; transform: rotate(0deg) !important; }
-            .polaroid-card img { height: 250px; }
+            body { 
+                height: 100vh; 
+                overflow: hidden; /* Khóa cuộn toàn trang */
+            }
+
+            /* Đưa Header về lại bình thường để không đè lên ảnh */
+            header { 
+                position: relative; 
+                top: 10px; 
+                left: 0; 
+                transform: none; 
+                margin: 0 auto 20px auto; 
+                width: 85%;
+                text-align: center;
+            }
+            header h1 { font-size: 2.8rem; }
+
+            /* Biến board-container thành thanh trượt ngang (Carousel) */
+            .board-container { 
+                position: relative; 
+                top: 0; 
+                left: 0; 
+                width: 100vw; 
+                height: calc(100vh - 120px); /* Trừ đi chiều cao của header */
+                display: flex; 
+                flex-direction: row; /* Xếp hàng ngang */
+                overflow-x: auto; /* Cho phép vuốt ngang */
+                overflow-y: hidden;
+                scroll-snap-type: x mandatory; /* Ép ảnh dừng đúng vị trí */
+                -webkit-overflow-scrolling: touch; /* Vuốt mượt trên iOS */
+                gap: 15px; 
+                padding: 20px 40px; /* Khoảng trống 2 bên */
+                align-items: center;
+                scrollbar-width: none; /* Ẩn thanh cuộn trên Firefox */
+            }
+            /* Ẩn thanh cuộn trên Chrome/Safari */
+            .board-container::-webkit-scrollbar { display: none; }
+
+            /* Định dạng lại thẻ ảnh trên Mobile */
+            .polaroid-card { 
+                position: relative; 
+                flex: 0 0 85vw; /* Mỗi ảnh chiếm 85% chiều rộng màn hình */
+                height: auto;
+                aspect-ratio: 3/4; /* Tỷ lệ khung ảnh */
+                top: auto !important; 
+                left: auto !important; 
+                right: auto !important; 
+                bottom: auto !important; 
+                margin: 0; 
+                transform: rotate(0deg) !important; /* Không xoay trên mobile để dễ nhìn */
+                scroll-snap-align: center; /* Dừng ở giữa màn hình khi vuốt */
+                padding: 12px 12px 60px 12px;
+            }
+            
+            /* Trên mobile không có hover, nên để ảnh full màu luôn */
+            .polaroid-card img { 
+                filter: grayscale(0%) contrast(1); 
+                height: 100%;
+            }
+            
+            /* Khi bấm (active) thì hơi nhún xuống tạo cảm giác chạm */
+            .polaroid-card:active {
+                transform: scale(0.98) !important;
+            }
+
+            /* Modal trên mobile */
+            .modal-overlay { padding: 15px; }
+            .modal-card { 
+                padding: 20px; 
+                max-height: 85vh; 
+            }
+            .modal-card img {
+                max-height: 35vh; /* Ảnh nhỏ lại để chừa chỗ cho text và nút X */
+            }
+            .modal-card h2 { font-size: 2rem; }
         }
     </style>
 </head>
 <body>
 
-    <!-- CHỖ 1: SỬA CHỮ "Contact me" Ở ĐÂY -->
     <header>
         <h1 id="header-contact-btn">Contact me</h1>
     </header>
 
     <div class="board-container">
         
-        <!-- THẺ 1 -->
-        <div class="polaroid-card card-1" 
-             data-title="Welcome to the Tour!" 
-             data-desc="Hello! This is a unique walking experience along Hanoi's famous Ceramic Road. We will admire the vibrant mosaic artworks and I will help you capture this wonderful moment with the most authentic Polaroid photos.">
-            <img src="1.jpg" alt="Ceramic Road">
+        <div class="polaroid-card card-1" data-title="Welcome to the Tour!" data-desc="Hello! This is a unique walking experience along Hanoi's famous Ceramic Road. We will admire the vibrant mosaic artworks and I will help you capture this wonderful moment with the most authentic Polaroid photos.">
+            <img src="images/1.jpg" alt="Ceramic Road">
             <div class="polaroid-caption">Here we go!</div>
         </div>
 
-        <!-- THẺ 2 -->
-        <div class="polaroid-card card-2" 
-             data-title="A Unique Experience" 
-             data-desc="You will hold a classic instant camera and create your own one-of-a-kind photos. No editing, no screens—each photo is a delightful and emotional surprise.">
-            <img src="2.jpg" alt="Lion Dance Mosaic">
+        <div class="polaroid-card card-2" data-title="A Unique Experience" data-desc="You will hold a classic instant camera and create your own one-of-a-kind photos. No editing, no screens—each photo is a delightful and emotional surprise.">
+            <img src="images/2.jpg" alt="Lion Dance Mosaic">
             <div class="polaroid-caption">What to shoot with?</div>
         </div>
 
-        <!-- THẺ 3 -->
-        <div class="polaroid-card card-3" 
-             data-title="Walking Itinerary" 
-             data-desc="We will walk along the nearly 4km ceramic wall. Stops will be at the most beautiful mosaic sections, where you can pose with the everyday traffic and life of Hanoi.">
-            <img src="3.jpg" alt="Music Performance Mosaic">
+        <div class="polaroid-card card-3" data-title="Walking Itinerary" data-desc="We will walk along the nearly 4km ceramic wall. Stops will be at the most beautiful mosaic sections, where you can pose with the everyday traffic and life of Hanoi.">
+            <img src="images/3.jpg" alt="Music Performance Mosaic">
             <div class="polaroid-caption">Where to next?</div>
         </div>
 
-        <!-- THẺ 4 -->
-        <div class="polaroid-card card-4" 
-             data-title="Hanoi's Perspective" 
-             data-desc="The Ceramic Road is not just art; it's the rhythm of life. From motorbikes carrying goods to street vendors and local smiles, everything becomes a perfect backdrop for your photos.">
-            <img src="4.jpg" alt="Dragon Boat Mosaic">
+        <div class="polaroid-card card-4" data-title="Hanoi's Perspective" data-desc="The Ceramic Road is not just art; it's the rhythm of life. From motorbikes carrying goods to street vendors and local smiles, everything becomes a perfect backdrop for your photos.">
+            <img src="images/4.jpg" alt="Dragon Boat Mosaic">
             <div class="polaroid-caption">Street Life</div>
         </div>
 
-        <!-- THẺ 5 -->
-        <div class="polaroid-card card-5" 
-             data-title="A Souvenir to Keep" 
-             data-desc="At the end of the tour, you will receive a lovely little album to store the Polaroid photos you just took. It will be a priceless souvenir, carrying the breath of Hanoi back to your home.">
-            <img src="5.jpg" alt="Motorbike Mosaic">
+        <div class="polaroid-card card-5" data-title="A Souvenir to Keep" data-desc="At the end of the tour, you will receive a lovely little album to store the Polaroid photos you just took. It will be a priceless souvenir, carrying the breath of Hanoi back to your home.">
+            <img src="images/5.jpg" alt="Motorbike Mosaic">
             <div class="polaroid-caption">Gift from Hanoi</div>
         </div>
 
-        <!-- THẺ 6 -->
-        <div class="polaroid-card card-6" 
-             data-title="Contact & Booking" 
-             data-desc="Are you ready for the trip? Contact my sister now to reserve your spot. Limited spots per tour to ensure the best experience." 
-             data-contact="true">
-            <img src="6.jpg" alt="Dancing Children Mosaic">
+        <div class="polaroid-card card-6" data-title="Contact & Booking" data-desc="Are you ready for the trip? Contact my sister now to reserve your spot. Limited spots per tour to ensure the best experience." data-contact="true">
+            <img src="images/6.jpg" alt="Dancing Children Mosaic">
             <div class="polaroid-caption">Connect with me!</div>
         </div>
 
-        <!-- THẺ ẨN DÀNH RIÊNG CHO NÚT "CONTACT ME" Ở TRÊN CÙNG -->
-        <!-- Bạn có thể sửa tiêu đề và mô tả của cửa sổ bật lên ở đây -->
-        <div class="polaroid-card" id="hidden-contact-card" 
-             data-title="Get in Touch!" 
-             data-desc="Thank you for your interest in Hanoi in Your Polaroid. Please contact me directly to book your tour or ask any questions." 
-             data-contact="true" 
-             style="display: none;">
-            <!-- Bạn có thể đổi ảnh nền của Modal này tại đây (ví dụ đổi thành 6.jpg) -->
-            <img src="6.jpg" alt="Contact Background">
+        <div class="polaroid-card" id="hidden-contact-card" data-title="Get in Touch!" data-desc="Thank you for your interest in Hanoi in Your Polaroid. Please contact me directly to book your tour or ask any questions." data-contact="true" style="display: none;">
+            <img src="images/6.jpg" alt="Contact Background">
         </div>
 
     </div>
 
-    <!-- MODAL (CỬA SỔ BẬT LÊN) -->
     <div class="modal-overlay" id="modal">
         <div class="modal-card">
             <button class="close-btn" id="closeModal">&times;</button>
@@ -306,12 +372,9 @@
             <h2 id="modalTitle"></h2>
             <p id="modalDesc"></p>
             
-            <!-- CHỖ 2: SỬA THÔNG TIN LIÊN HỆ CỦA BẠN Ở ĐÂY -->
-            <!-- Khối này sẽ hiện ra ở Thẻ 6 và Nút "Contact Me" -->
             <div class="contact-info" id="contactBlock" style="display: none;">
                 <p><strong>Hotline / Zalo:</strong> 0123 456 789 (Tên em gái bạn)</p>
                 <p><strong>Instagram:</strong> @hanoi.in.polaroid</p>
-                <!-- Sửa link Zalo ở href và chữ ở giữa thẻ <a> -->
                 <a href="https://zalo.me/0123456789" target="_blank">Message to Book Now</a>
             </div>
         </div>
@@ -326,7 +389,6 @@
         const contactBlock = document.getElementById('contactBlock');
         const closeBtn = document.getElementById('closeModal');
 
-        // Hàm mở Modal
         function openModal(card) {
             const imgSrc = card.querySelector('img').src;
             const title = card.getAttribute('data-title');
@@ -344,38 +406,31 @@
             }
 
             modal.classList.add('active');
-            document.body.style.overflow = 'hidden'; 
+            // Không cần khóa scroll body trên mobile nữa vì nó đã bị khóa sẵn
         }
 
-        // Gắn sự kiện click cho 6 thẻ ảnh
         cards.forEach(card => {
-            // Bỏ qua thẻ ẩn
             if(card.id !== 'hidden-contact-card') {
                 card.addEventListener('click', () => openModal(card));
             }
         });
 
-        // Gắn sự kiện click cho nút "Contact me" ở trên cùng
         document.getElementById('header-contact-btn').addEventListener('click', () => {
-            // Kích hoạt click vào thẻ ẩn
             document.getElementById('hidden-contact-card').click();
         });
         
-        // Gắn sự kiện click cho thẻ ẩn
         document.getElementById('hidden-contact-card').addEventListener('click', function() {
             openModal(this);
         });
 
-        // Đóng Modal
         closeBtn.addEventListener('click', () => {
             modal.classList.remove('active');
-            document.body.style.overflow = 'auto';
         });
 
+        // Bấm ra ngoài vùng trắng (vào nền đen) để đóng
         modal.addEventListener('click', (e) => {
             if (e.target === modal) {
                 modal.classList.remove('active');
-                document.body.style.overflow = 'auto';
             }
         });
     </script>
